@@ -26,6 +26,8 @@ php -S 127.0.0.1:8000 -t public
 
 Abre <http://127.0.0.1:8000/>. La aplicación no requiere iniciar sesión y está pensada para uso local. Mantén el servidor de desarrollo en `127.0.0.1` y usa `public/` como raíz web.
 
+Selecciona **Agregar producto** para registrar un artículo. **Editar** abre los datos guardados y **Eliminar** abre una página de confirmación. Si eliges **Cancelar**, el producto no cambia.
+
 | Variable de entorno | Valor predeterminado | Uso |
 | --- | --- | --- |
 | `INVENTORY_DB_SERVER` | `.\SQLEXPRESS` | Selecciona otra instancia de SQL Server. |

@@ -208,3 +208,74 @@ textarea {
     padding: .5rem;
     background: #fff;
 }
+
+.row-actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.row-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.destructive-link, .danger {
+    color: var(--danger);
+}
+
+.danger {
+    border-color: var(--danger);
+}
+
+.mobile-label {
+    display: none;
+}
+
+@media (max-width: 36rem) {
+
+    table, tbody {
+        display: block;
+    }
+    thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(6rem, 1.1fr);
+        gap: .25rem .75rem;
+        padding: .75rem 0;
+    }
+    tbody tr + tr {
+        border-top: 1px solid var(--line);
+    }
+    tbody th, tbody td {
+        width: auto;
+        min-width: 0;
+        padding: 0;
+        border-bottom: 0;
+        overflow-wrap: anywhere;
+    }
+    tbody th, tbody td:last-child {
+        grid-column: 1 / -1;
+    }
+    td.number {
+        text-align: left;
+    }
+    time {
+        white-space: normal;
+    }
+    .mobile-label {
+        display: block;
+        color: var(--muted);
+        font-size: .85rem;
+    }
+    .row-actions a {
+        min-width: 44px;
+    }
+}

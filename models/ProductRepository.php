@@ -37,6 +37,32 @@ final class ProductRepository
         $statement->execute($this->values($product));
     }
 
+    public function find(int $id): ?Product
+    {
+        $statement = $this->connection->prepare(self::SELECT_PRODUCT . ' WHERE Id = CAST(? AS INT)');
+        $statement->execute([$id]);
+        $row = $statement->fetch();
+        return $row === false ? null : $this->hydrate($row);
+    }
+
+    public function update(int $id, ProductInput $product): bool
+    {
+        $statement = $this->connection->prepare(
+            'UPDATE dbo.Productos SET Nombre = ' . self::NAME_VALUE
+            . ', Descripcion = ' . self::DESCRIPTION_VALUE . ', Precio = CAST(? AS DECIMAL(10,2)),'
+            . ' Stock = CAST(? AS INT) OUTPUT INSERTED.Id WHERE Id = CAST(? AS INT)'
+        );
+        $statement->execute([...$this->values($product), $id]);
+        return $statement->fetchColumn() !== false;
+    }
+
+    public function delete(int $id): bool
+    {
+        $statement = $this->connection->prepare('DELETE dbo.Productos OUTPUT DELETED.Id WHERE Id = CAST(? AS INT)');
+        $statement->execute([$id]);
+        return $statement->fetchColumn() !== false;
+    }
+
     private function values(ProductInput $product): array
     {
         return [

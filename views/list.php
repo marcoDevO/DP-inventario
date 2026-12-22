@@ -10,28 +10,40 @@
     <section class="panel empty"><h2>Aún no hay productos</h2><p>Agrega un producto para registrar sus existencias.</p></section>
 <?php else: ?>
     <div class="panel table-scroll" role="region" aria-label="Catálogo de productos" tabindex="0">
-        <table>
+        <table role="table">
             <caption class="visually-hidden">Catálogo de productos</caption>
-            <thead>
-                <tr>
+            <thead role="rowgroup">
+                <tr role="row">
                     <th scope="col">Producto</th>
                     <th class="number" scope="col">Precio</th>
                     <th class="number" scope="col">Existencias</th>
                     <th scope="col">Fecha de registro</th>
+                    <th scope="col">Acciones</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
             <?php foreach ($products as $product): ?>
-                <tr>
-                    <th scope="row">
+                <tr role="row">
+                    <th scope="row" role="rowheader">
                         <?= $escape($product->name()) ?>
                         <?php if ($product->description() !== null): ?>
                             <span class="description"><?= $escape($product->description()) ?></span>
                         <?php endif; ?>
                     </th>
-                    <td class="number"><?= $escape($product->price()) ?></td>
-                    <td class="number"><?= $product->stock() ?></td>
-                    <td><time datetime="<?= $escape($product->registeredOn()) ?>"><?= $escape($product->registeredOn()) ?></time></td>
+                    <td class="number" role="cell"><span class="mobile-label" aria-hidden="true">Precio</span><?= $escape($product->price()) ?></td>
+                    <td class="number" role="cell"><span class="mobile-label" aria-hidden="true">Existencias</span><?= $product->stock() ?></td>
+                    <td role="cell">
+                        <span class="mobile-label" aria-hidden="true">Fecha de registro</span>
+                        <time datetime="<?= $escape($product->registeredOn()) ?>"><?= $escape($product->registeredOn()) ?></time>
+                    </td>
+                    <td role="cell">
+                        <div class="row-actions">
+                            <a href="/?action=edit&amp;id=<?= $product->id() ?>"
+                               aria-label="Editar <?= $escape($product->name()) ?>">Editar</a>
+                            <a class="destructive-link" href="/?action=delete&amp;id=<?= $product->id() ?>"
+                               aria-label="Eliminar <?= $escape($product->name()) ?>">Eliminar</a>
+                        </div>
+                    </td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
